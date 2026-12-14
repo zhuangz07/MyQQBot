@@ -1,0 +1,5 @@
+.vscode/
+zxz/__pycache__/
+zxz/.qq-chats/
+*.md
+!README.md
