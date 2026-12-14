@@ -107,7 +107,7 @@ def _ask(question, kind, chat_id, command, argument, identity, local_reply):
     login = os.environ.get("DSH_WEB_LOGIN_URL", "").strip()
     url = urlsplit(login)
     if (url.scheme, url.netloc, url.path) != ("http", "127.0.0.1:3081", "/") or not parse_qs(url.query).get("token"):
-        return "机器人还没配置好 DSH 登录链接。"
+        return "机器人还没配置好 DSH 登录链接喵"
 
     cookies = CookieJar()
     client = build_opener(ProxyHandler({}), HTTPCookieProcessor(cookies))
@@ -141,7 +141,7 @@ def _ask(question, kind, chat_id, command, argument, identity, local_reply):
     session = json.loads(pointer.read_text("utf-8"))["sessionId"] if pointer.exists() else None
     if session and command == "/unarchive":
         rpc("workspace/unarchiveSession", {"sessionId": session})
-        return "当前会话已恢复。"
+        return "当前会话已恢复！"
     try:
         archived = bool(session and is_archived(cookies, session))
     except (OSError, WebSocketException, ValueError, KeyError, TypeError) as exc:
@@ -153,22 +153,22 @@ def _ask(question, kind, chat_id, command, argument, identity, local_reply):
     if local_reply is not None:
         return local_reply
     if command == "/unarchive":
-        return "当前还没有会话。"
+        return "当前还没有会话喵"
     previous = session
     session = current_session(rpc, kind, chat_id, command == "/new",
                               argument if command == "/preset" and argument else None)
     target = {"sessionId": session}
     if command == "/new":
-        return "已在当前项目中开启新对话。"
+        return "已在当前项目中开启新对话喵！"
     if command == "/archive":
         rpc("workspace/archiveSession", target)
-        return "已归档。管理员可用 /restore 恢复。"
+        return "已归档喵！管理员可用 /restore 恢复"
     if command == "/compact":
         execution = rpc("commands/execute", agentId=session, line="/compact", submittedAttachments=[])
         result = (execution or {}).get("result", {})
         if result.get("kind") != "success":
-            return "压缩未完成，请在 DSH 网页查看。"
-        return result.get("text") or "历史已压缩。"
+            return "压缩未完成捏，请在 DSH 网页查看"
+        return result.get("text") or "历史已压缩🗃️"
     if command == "/model":
         if argument:
             provider, sep, model = argument.partition("/")

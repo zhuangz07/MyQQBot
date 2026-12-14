@@ -47,13 +47,13 @@ async def chat_reply(ws, data, kind, chat_id, name):
     argument = parts[1] if len(parts) == 2 else ""
     local = None
     if command and user_id not in ADMIN:
-        local = "该指令仅管理员可用。"
+        local = "泥补准用这个指令喵！"
     elif command and argument and command not in ("/model", "/preset"):
         local = "用法：" + token
     elif command == "/bot-help":
         local = HELP
     elif command == "/bot-me":
-        local = f"OneBot QQ 号：{user_id}（此接口不提供腾讯官方 OpenID）"
+        local = f"OneBot QQ 号：{user_id}"
     elif command == "/bot-version":
         package = Path(os.environ.get("APPDATA", "")) / "npm/node_modules/@deepseek-ai/dsh/package.json"
         cli = json.loads(package.read_text("utf-8"))["version"] if package.is_file() else "未知"
@@ -78,7 +78,7 @@ async def chat_reply(ws, data, kind, chat_id, name):
             latency = await asyncio.wait_for(waiter, timeout=5)
             reply += f"；机器人 → LLBot WebSocket：{latency*1000:.0f} ms"
         except asyncio.TimeoutError:
-            reply += "；LLBot WebSocket ping 超时"
+            reply += "；LLBot WebSocket ping 超时惹👉👈"
     return reply
 
 
